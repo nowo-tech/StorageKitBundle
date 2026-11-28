@@ -156,7 +156,6 @@ final class StorageKitTestKernel extends Kernel
             'router'                => ['utf8' => true],
             'http_client'           => true,
             'lock'                  => 'in-memory',
-            'mailer'                => ['enabled' => false],
         ];
         $framework['messenger'] = in_array('messenger', $this->without, true)
             ? ['enabled' => false]
