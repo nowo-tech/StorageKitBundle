@@ -15,7 +15,7 @@
 
 ## Requirements
 
-- PHP `>=8.2 <8.6` with `ext-gd` (WebP support for WebP uploads); Symfony **7.4**, **8.0** or **8.1** (8.x requires
+- PHP `>=8.2 <8.7` with `ext-gd` (WebP support for WebP uploads); Symfony **7.4**, **8.0** or **8.1** (8.x requires
   PHP 8.4+).
 - Doctrine ORM 3.3+ with DoctrineBundle; `nowo-tech/doctrine-encrypt-bundle` ^2.10 **registered and configured** (the
   container refuses to compile without it: scope / move-target bucket secrets are encrypted at rest).

@@ -143,7 +143,7 @@ final class IssueContext implements FileContextInterface   // autoconfigured
 
 ## Requirements
 
-- PHP **8.2+** (`>=8.2 <8.6`, `ext-gd`; Symfony 8.x requires PHP 8.4+)
+- PHP **8.2+** (`>=8.2 <8.7`, `ext-gd`; Symfony 8.x requires PHP 8.4+)
 - Symfony **7.4**, **8.0** or **8.1** (FrameworkBundle with CSRF, Form, Validator, RateLimiter, HttpClient, Lock,
   TwigBundle; SecurityBundle for the admin pages)
 - Doctrine ORM **3.3+**; `nowo-tech/doctrine-encrypt-bundle` **^2.10** (registered); `nowo-tech/transaction-doctrine`
