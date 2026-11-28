@@ -85,6 +85,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Symfony 8.2: the integration test kernel no longer sets `framework.mailer` (the mailer component is not installed and 8.2 refuses the key then). Tests only, no bundle change.
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and `.github/workflows/forward-compat.yml` runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
 - Docs only (audit ZCU-v-I1): the animated WebP rules now say that refusing a second `ANIM` chunk is stricter than libwebp
   (which decodes such files) instead of presenting it as libwebp's rule. No behaviour change.
