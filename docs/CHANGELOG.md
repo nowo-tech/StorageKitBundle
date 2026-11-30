@@ -89,6 +89,7 @@ All notable changes to this project are documented here. The format follows
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and `.github/workflows/forward-compat.yml` runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
 - Docs only (audit ZCU-v-I1): the animated WebP rules now say that refusing a second `ANIM` chunk is stricter than libwebp
   (which decodes such files) instead of presenting it as libwebp's rule. No behaviour change.
+- Demo: Symfony 8.2.
 
 ## [2.2.1] - 2026-11-27
 
