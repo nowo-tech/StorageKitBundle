@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -70,7 +70,7 @@ final class FileUploadController
     public function __construct(
         private readonly AccessGuard $guard,
         private readonly CsrfTokenManagerInterface $csrf,
-        private readonly RateLimiterFactory $limiter,
+        private readonly RateLimiterFactoryInterface $limiter,
         private readonly ImageUploaderInterface $uploader,
         private readonly FileUrls $urls,
         private readonly FileUris $uris,
