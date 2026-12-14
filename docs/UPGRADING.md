@@ -58,6 +58,15 @@ The breaking changes 1.x announced (REQ-BC-001), applied in 2.0 ([To 2.0.0](#to-
 
 ## Unreleased
 
+From **2.2.2**:
+
+```bash
+composer update nowo-tech/storage-kit-bundle
+```
+
+No BC break, no configuration or schema change, no constraint change: the bundle no longer triggers the doctrine/orm
+3.8 sort-direction deprecation (doctrine/orm#11313); hosts that ignored it in their deprecation baseline can drop it.
+
 ## To 2.2.2
 
 From **2.2.1**:

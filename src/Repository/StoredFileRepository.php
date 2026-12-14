@@ -7,6 +7,7 @@ namespace Nowo\StorageKitBundle\Repository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\QueryBuilder;
 use Nowo\StorageKitBundle\Context\FileContexts;
+use Nowo\StorageKitBundle\Doctrine\SortOrder;
 use Nowo\StorageKitBundle\Doctrine\StorageEntityManager;
 use Nowo\StorageKitBundle\Download\FileRangeDeliveryInterface;
 use Nowo\StorageKitBundle\Download\FileReaderInterface;
@@ -208,7 +209,7 @@ final readonly class StoredFileRepository
             ->andWhere('f.id > :after')
             ->setParameter('user', $userIdentifier)
             ->setParameter('after', $afterId)
-            ->orderBy('f.id', 'ASC')
+            ->orderBy('f.id', SortOrder::ascending())
             ->setMaxResults($limit);
         if ($userKey === null || $userKey === '') {
             $query->andWhere('f.uploadedBy = :user');
