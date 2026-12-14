@@ -11,10 +11,10 @@ use ReflectionUnionType;
 use SortDirection;
 
 /**
- * The sort direction given to {@see QueryBuilder::orderBy()} (2.2.3): doctrine/orm 3.8 deprecates the strings `'ASC'` /
- * `'DESC'` there (doctrine/orm#11313) in favour of the PHP 8.6 `\SortDirection` enum (polyfilled by
- * symfony/polyfill-php86, which doctrine/orm requires since 3.7; 3.7 accepts the enum without deprecating the strings),
- * while doctrine/orm 3.3 – 3.6 only accept the strings. The enum is returned when the installed query builder declares
+ * The sort direction given to {@see QueryBuilder::orderBy()} (2.2.3): doctrine/orm 3.7+ deprecates string sort
+ * directions (`'ASC'` / `'DESC'`, doctrine/orm#11313; hosts on 3.7.x and 3.8.x were affected) in favour of the PHP 8.6
+ * `\SortDirection` enum (polyfilled by symfony/polyfill-php86, which doctrine/orm requires since 3.7), while
+ * doctrine/orm 3.3 – 3.6 only accept the strings. The enum is returned when the installed query builder declares
  * it, the string otherwise (REQ-SF-005 / REQ-BC-001: no deprecation on the newest ORM, no floor raise).
  *
  * Stateless (static methods only, no memo: the check is a reflection of one parameter, next to a database query).
