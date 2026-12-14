@@ -6,6 +6,7 @@ namespace Nowo\StorageKitBundle\Command;
 
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Nowo\StorageKitBundle\Doctrine\SortOrder;
 use Nowo\StorageKitBundle\Doctrine\StorageEntityManager;
 use Nowo\StorageKitBundle\Entity\StoredFile;
 use Nowo\StorageKitBundle\PersonalData\UploaderIdentity;
@@ -117,7 +118,7 @@ final class BackfillUploaderKeysCommand extends Command
                 ->andWhere('f.uploadedBy IS NOT NULL')
                 ->andWhere('f.uploadedBy > :after')
                 ->setParameter('after', $after)
-                ->orderBy('f.uploadedBy', 'ASC')
+                ->orderBy('f.uploadedBy', SortOrder::ascending())
                 ->setMaxResults($batch)
                 ->getQuery()
                 ->getArrayResult(), 'id');
@@ -168,7 +169,7 @@ final class BackfillUploaderKeysCommand extends Command
                 ->andWhere('f.id > :after')
                 ->setParameter('id', $identifier)
                 ->setParameter('after', $afterId)
-                ->orderBy('f.id', 'ASC')
+                ->orderBy('f.id', SortOrder::ascending())
                 ->setMaxResults(self::ROWS)
                 ->getQuery()
                 ->getScalarResult();

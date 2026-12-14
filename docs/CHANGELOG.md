@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+  - [Fixed](#fixed)
 - [[2.2.2] - 2026-12-13](#222---2026-12-13)
   - [Changed](#changed)
 - [[2.2.1] - 2026-11-27](#221---2026-11-27)
@@ -14,31 +15,31 @@ All notable changes to this project are documented here. The format follows
 - [[2.2.0] - 2026-11-26](#220---2026-11-26)
   - [Added](#added)
   - [Changed](#changed-2)
-  - [Fixed](#fixed)
+  - [Fixed](#fixed-1)
 - [[2.1.0] - 2026-11-22](#210---2026-11-22)
   - [Added](#added-1)
   - [Changed](#changed-3)
-  - [Fixed](#fixed-1)
-- [[2.0.1] - 2026-11-22](#201---2026-11-22)
   - [Fixed](#fixed-2)
+- [[2.0.1] - 2026-11-22](#201---2026-11-22)
+  - [Fixed](#fixed-3)
 - [[2.0.0] - 2026-11-21](#200---2026-11-21)
   - [Removed](#removed)
   - [Changed](#changed-4)
   - [Security](#security-1)
 - [[1.8.1] - 2026-11-20](#181---2026-11-20)
-  - [Fixed](#fixed-3)
+  - [Fixed](#fixed-4)
 - [[1.8.0] - 2026-11-20](#180---2026-11-20)
   - [Added](#added-2)
   - [Deprecated](#deprecated)
   - [Changed](#changed-5)
 - [[1.7.1] - 2026-11-19](#171---2026-11-19)
-  - [Fixed](#fixed-4)
+  - [Fixed](#fixed-5)
 - [[1.7.0] - 2026-11-19](#170---2026-11-19)
   - [Added](#added-3)
-  - [Fixed](#fixed-5)
+  - [Fixed](#fixed-6)
   - [Changed](#changed-6)
 - [[1.6.1] - 2026-11-15](#161---2026-11-15)
-  - [Fixed](#fixed-6)
+  - [Fixed](#fixed-7)
   - [Tests](#tests)
 - [[1.6.0] - 2026-11-15](#160---2026-11-15)
   - [Added](#added-4)
@@ -51,10 +52,10 @@ All notable changes to this project are documented here. The format follows
   - [Tests](#tests-2)
 - [[1.5.2] - 2026-11-13](#152---2026-11-13)
   - [Security](#security-3)
-  - [Fixed](#fixed-7)
+  - [Fixed](#fixed-8)
   - [Tests](#tests-3)
 - [[1.5.1] - 2026-11-12](#151---2026-11-12)
-  - [Fixed](#fixed-8)
+  - [Fixed](#fixed-9)
   - [Tests](#tests-4)
 - [[1.5.0] - 2026-11-12](#150---2026-11-12)
   - [Added](#added-6)
@@ -63,10 +64,10 @@ All notable changes to this project are documented here. The format follows
 - [[1.4.0] - 2026-11-11](#140---2026-11-11)
   - [Added](#added-7)
   - [Security](#security-4)
-  - [Fixed](#fixed-9)
+  - [Fixed](#fixed-10)
   - [Changed](#changed-10)
 - [[1.3.0] - 2026-11-11](#130---2026-11-11)
-  - [Fixed](#fixed-10)
+  - [Fixed](#fixed-11)
   - [Added](#added-8)
   - [Changed](#changed-11)
   - [Deprecated](#deprecated-2)
@@ -77,12 +78,20 @@ All notable changes to this project are documented here. The format follows
 - [[1.1.0] - 2026-11-03](#110---2026-11-03)
   - [Added](#added-10)
   - [Changed](#changed-13)
-  - [Fixed](#fixed-11)
+  - [Fixed](#fixed-12)
 - [[1.0.0] - 2026-11-03](#100---2026-11-03)
   - [Added](#added-11)
   - [Security](#security-6)
 
 ## [Unreleased]
+
+### Fixed
+
+- **No doctrine/orm 3.8 deprecation for sort directions.** doctrine/orm 3.8 deprecates the strings `'ASC'` / `'DESC'`
+  in `QueryBuilder::orderBy()` ([doctrine/orm#11313](https://github.com/doctrine/orm/issues/11313)); the bundle passed
+  them in its profile, file, purge / GDPR erasure and `nowo:storage-kit:backfill-uploader-keys` queries, so a host whose test
+  suite fails on deprecations failed there. The bundle now passes the `\SortDirection` enum when the installed ORM
+  accepts it (3.7 and later), and the strings on doctrine/orm 3.3 – 3.6. The `doctrine/orm` constraint (`^3.3`) is unchanged.
 
 ## [2.2.2] - 2026-12-13
 

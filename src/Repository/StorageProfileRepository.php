@@ -7,6 +7,7 @@ namespace Nowo\StorageKitBundle\Repository;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\ORM\QueryBuilder;
 use Nowo\StorageKitBundle\Doctrine\OwnerLock;
+use Nowo\StorageKitBundle\Doctrine\SortOrder;
 use Nowo\StorageKitBundle\Doctrine\StorageEntityManager;
 use Nowo\StorageKitBundle\Entity\StorageProfile;
 use Nowo\StorageKitBundle\Entity\StoredFile;
@@ -63,7 +64,7 @@ final readonly class StorageProfileRepository
         $qb = $this->query()
             ->andWhere('p.state = :state')
             ->setParameter('state', StorageProfile::STATE_RETIRED)
-            ->orderBy('p.id', 'DESC')
+            ->orderBy('p.id', SortOrder::descending())
             ->setMaxResults(self::RETIRED_LIMIT);
         $this->whereOwner($qb, $scope);
 
@@ -84,7 +85,7 @@ final readonly class StorageProfileRepository
             ->andWhere('p.state = :state')
             ->andWhere('NOT EXISTS (SELECT 1 FROM ' . StoredFile::class . ' f WHERE f.profile = p)')
             ->setParameter('state', StorageProfile::STATE_RETIRED)
-            ->orderBy('p.id', 'ASC');
+            ->orderBy('p.id', SortOrder::ascending());
         if (!$all) {
             $this->whereOwner($qb, $scope);
         }
@@ -104,7 +105,7 @@ final readonly class StorageProfileRepository
         $profile = $this->query()
             ->andWhere('p.configName = :name')
             ->setParameter('name', $name)
-            ->orderBy('p.id', 'ASC')
+            ->orderBy('p.id', SortOrder::ascending())
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
@@ -188,7 +189,7 @@ final readonly class StorageProfileRepository
             ->andWhere('p.state = :state')
             ->andWhere('p.configName IS NULL')
             ->setParameter('state', $state)
-            ->orderBy('p.id', 'ASC')
+            ->orderBy('p.id', SortOrder::ascending())
             ->setMaxResults(1);
         $this->whereOwner($qb, $scope);
 
