@@ -68,7 +68,8 @@ composer update nowo-tech/storage-kit-bundle
 ```
 
 No BC break, no configuration or schema change, no constraint change: the bundle no longer triggers the doctrine/orm
-3.8 sort-direction deprecation (doctrine/orm#11313); hosts that ignored it in their deprecation baseline can drop it.
+sort-direction deprecation (doctrine/orm#11313): doctrine/orm 3.7+ deprecates string sort directions; hosts on 3.7.x
+and 3.8.x were affected. Hosts that ignored it in their deprecation baseline can drop it.
 
 ## To 2.2.2
 

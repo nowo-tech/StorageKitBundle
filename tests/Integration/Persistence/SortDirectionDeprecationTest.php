@@ -20,8 +20,8 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 use Symfony\Component\Security\Core\User\InMemoryUser;
 
 /**
- * 2.2.3: doctrine/orm 3.8 deprecates string sort directions in `QueryBuilder::orderBy()` / `addOrderBy()`
- * (doctrine/orm#11313); a host whose test suite fails on deprecations failed in the file purge and the GDPR erasure.
+ * 2.2.3: doctrine/orm 3.7+ deprecates string sort directions in `QueryBuilder::orderBy()` / `addOrderBy()`
+ * (doctrine/orm#11313; hosts on 3.7.x and 3.8.x were affected); a host whose test suite fails on deprecations failed in the file purge and the GDPR erasure.
  * Every bundle query with an `ORDER BY` runs here with Doctrine deprecation tracking on, and none of them may trigger
  * that deprecation (REQ-SF-005).
  */

@@ -90,11 +90,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- **No doctrine/orm 3.8 deprecation for sort directions.** doctrine/orm 3.8 deprecates the strings `'ASC'` / `'DESC'`
-  in `QueryBuilder::orderBy()` ([doctrine/orm#11313](https://github.com/doctrine/orm/issues/11313)); the bundle passed
-  them in its profile, file, purge / GDPR erasure and `nowo:storage-kit:backfill-uploader-keys` queries, so a host whose test
-  suite fails on deprecations failed there. The bundle now passes the `\SortDirection` enum when the installed ORM
-  accepts it (3.7 and later), and the strings on doctrine/orm 3.3 – 3.6. The `doctrine/orm` constraint (`^3.3`) is unchanged.
+- **No doctrine/orm sort-direction deprecation.** doctrine/orm 3.7+ deprecates string sort directions (`'ASC'` /
+  `'DESC'`) in `QueryBuilder::orderBy()` ([doctrine/orm#11313](https://github.com/doctrine/orm/issues/11313)); hosts on
+  3.7.x and 3.8.x were affected. The bundle passed them in its profile, file, purge / GDPR erasure and
+  `nowo:storage-kit:backfill-uploader-keys` queries, so a host whose test suite fails on deprecations failed there. The
+  bundle now passes the `\SortDirection` enum when the installed ORM accepts it (3.7 and later), and the strings on
+  doctrine/orm 3.3 – 3.6. The `doctrine/orm` constraint (`^3.3`) is unchanged.
 
 ## [2.2.2] - 2026-12-13
 

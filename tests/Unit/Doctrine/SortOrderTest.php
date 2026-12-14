@@ -7,19 +7,25 @@ namespace Nowo\StorageKitBundle\Tests\Unit\Doctrine;
 use Doctrine\ORM\QueryBuilder;
 use Nowo\StorageKitBundle\Doctrine\SortOrder;
 use PHPUnit\Framework\TestCase;
+use ReflectionParameter;
 use SortDirection;
 
+use function str_contains;
+
 /**
- * 2.2.3: the enum for a query builder that declares `\SortDirection` (doctrine/orm >= 3.7, no deprecation on 3.8), the
+ * 2.2.3: the enum for a query builder that declares `\SortDirection` (doctrine/orm >= 3.7, no deprecation), the
  * strings for one that does not (doctrine/orm 3.3 – 3.6).
  */
 final class SortOrderTest extends TestCase
 {
-    public function testTheInstalledOrmGetsTheEnum(): void
+    public function testTheInstalledOrmGetsWhatItsSignatureDeclares(): void
     {
-        self::assertTrue(SortOrder::acceptsEnum(QueryBuilder::class));
-        self::assertSame(SortDirection::Ascending, SortOrder::ascending());
-        self::assertSame(SortDirection::Descending, SortOrder::descending());
+        $type   = (string) (new ReflectionParameter([QueryBuilder::class, 'orderBy'], 1))->getType();
+        $isEnum = str_contains($type, SortDirection::class);
+
+        self::assertSame($isEnum, SortOrder::acceptsEnum(QueryBuilder::class));
+        self::assertSame($isEnum ? SortDirection::Ascending : 'ASC', SortOrder::ascending());
+        self::assertSame($isEnum ? SortDirection::Descending : 'DESC', SortOrder::descending());
     }
 
     public function testAnOrmWithoutTheEnumGetsTheStrings(): void
