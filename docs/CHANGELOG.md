@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[2.2.3] - 2026-12-15](#223---2026-12-15)
   - [Fixed](#fixed)
 - [[2.2.2] - 2026-12-13](#222---2026-12-13)
   - [Changed](#changed)
@@ -84,6 +85,8 @@ All notable changes to this project are documented here. The format follows
   - [Security](#security-6)
 
 ## [Unreleased]
+
+## [2.2.3] - 2026-12-15
 
 ### Fixed
 
