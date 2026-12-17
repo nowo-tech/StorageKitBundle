@@ -1,6 +1,6 @@
 # Code inventory — 001-baseline
 
-**Last audited**: 2026-11-26 (2.2.0 unreleased; 156/156: the 140 of v2.1.0 plus the 16 generic-file sources)
+**Last audited**: 2026-12-17 (2.2.3; 159/159: the 156 of 2.2.0 plus the 2.2.3 sort-direction helper)
 **Scope**: every production file under `src/` (`find src -type f | wc -l`). Tests, demo and generated caches are out of scope.
 
 ## Bundle / DI
@@ -18,6 +18,7 @@
 | `src/DependencyInjection/Compiler/StorageEntityManagerPass.php` | Bundle / DI | FR-DI-009 |
 | `src/Doctrine/ExcludedEntityNamespaceDriver.php` | Bundle / DI | FR-DI-009 |
 | `src/Doctrine/OwnEntityManagerSubscriber.php` | Bundle / DI | FR-DI-009 |
+| `src/Doctrine/SortOrder.php` | Bundle / DI | FR-DI-012 |
 | `src/DependencyInjection/Compiler/FileDeliveryPortsPass.php` | Bundle / DI | FR-DI-010 |
 | `src/EventListener/RequestBoundaryListener.php` | Bundle / DI | FR-RUN-001 |
 | `src/EventListener/UnitOfWorkFrames.php` | Bundle / DI | FR-RUN-001 |
@@ -247,12 +248,12 @@ These 6 `src/` files were added by releases after the last review. Each row maps
 
 | Category | Files |
 | --- | --- |
-| Bundle / DI | 21 |
+| Bundle / DI | 22 |
 | Storage | 12 |
 | SSRF | 2 |
 | Profiles | 5 |
 | Instance Settings | 3 |
-| Contexts and scopes | 9 |
+| Contexts and scopes | 8 |
 | Upload | 11 |
 | Download and rendering | 14 |
 | References and purge | 8 |
@@ -261,6 +262,6 @@ These 6 `src/` files were added by releases after the last review. Each row maps
 | Personal data and audit | 7 |
 | Admin UI and access | 20 |
 | Translations | 7 |
-| Removal port and default remover | 3 |
+| Sources added after the 2026-11-16 review | 6 |
 | Generic files (2.2) | 16 |
-| **Total production sources** | **156 / 156** (`find src -type f \| wc -l` = 156) |
+| **Total production sources** | **159 / 159** (`find src -type f \| wc -l` = 159) |
