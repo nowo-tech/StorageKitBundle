@@ -132,6 +132,9 @@ context's `readable()` allows it.
   and removes false), and the host-flush probe runs before each flush of the default manager.
 - **FR-DI-010** — `FileDeliveryPortsPass` (1.5): the service behind the download port (`FileDeliveryInterface`, host
   alias or decorator wins) must implement it, or the build fails.
+- **FR-DI-012** — `Doctrine\SortOrder` (2.2.3, internal): the sort direction given to `QueryBuilder::orderBy()` is the
+  `\SortDirection` enum when the installed query builder declares it (doctrine/orm 3.7+), the `'ASC'` / `'DESC'` string
+  otherwise (3.3 – 3.6), so no deprecation on the newest ORM and no floor raise (REQ-SF-005, REQ-BC-001).
 
 ### Storage
 

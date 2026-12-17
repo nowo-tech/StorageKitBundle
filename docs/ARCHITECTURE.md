@@ -6,6 +6,7 @@
 - [Components](#components)
 - [Profile resolution](#profile-resolution)
 - [Upload flow](#upload-flow)
+  - [Generic file flow (2.2)](#generic-file-flow-22)
 - [Download flow](#download-flow)
 - [Rendering flow](#rendering-flow)
 - [Reference and purge flow](#reference-and-purge-flow)
