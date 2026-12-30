@@ -19,6 +19,7 @@
 - [Summary](#summary)
 - [Services reviewed](#services-reviewed)
 - [Findings](#findings)
+- [Justified findings](#justified-findings)
 - [Usage recommendations in worker mode](#usage-recommendations-in-worker-mode)
 - [Re-audit triggers](#re-audit-triggers)
 
@@ -35,7 +36,7 @@ scenarios are evaluated:
 | Area | Status | Notes |
 |------|--------|-------|
 | Mutable state in shared services | ⚠️ A ✅ | `FileStorage` (connections per settings fingerprint), `StorageProfiles` (resolved profiles), `FileContexts` (read decisions per viewer), `FileReferenceListener` (texts pending until `postFlush`); route loader load-once flag (cache warm-up) |
-| Static properties / `static` locals | ✅ | None |
+| Static properties / `static` locals | ✅ (justified) | Two: the `WeakMap` of `DeliverableFileData` and the one of `PendingVariantObjects`, whose entries end with their object (see [Justified findings](#justified-findings)) |
 | `ResetInterface` / `kernel.reset` | ✅ | The four services above; `StorageProfiles` and `FileStorage` also reset on a `storage` section change (`InstanceSettingsListener`) and after a save / switch |
 | Request / user captured in services | ✅ | `AccessGuard` reads the token and the main request per call; rate-limit key computed per request |
 | Superglobals, `putenv`, `ini_set`, `setlocale`, timezone | ✅ | None (`ImageProcessor` only reads `memory_limit`) |
@@ -56,6 +57,7 @@ scenarios are evaluated:
 | `OwnEntityManagerSubscriber` (1.5, dedicated manager only) | unit-of-work frames (`UnitOfWorkFrames`, 1.5.1; no request data); none else (fetches the bundle manager per call; recovers it when closed, clears it at every boundary) | ✅ | ✅ |
 | `nowo_storage_kit.private_entity_manager` (1.8 opt-in, the default and only mode since 2.0; transaction-doctrine `PrivateEntityManager`) | the private `EntityManager` and its open transaction levels | ✅ (`kernel.reset`) | ✅ dropped at the start and end of every outermost request / message / command by a second `OwnEntityManagerSubscriber` (`nowo_storage_kit.private_entity_manager_boundary`), also by transaction-doctrine's boundary listener when its bundle is registered; replaced when closed or stale after a rollback |
 | `DeliverableFileData` (1.5) | static `WeakMap` keyed by each per-request `DeliverableFile` (pre-signed URL / body source) | ✅ | ✅ (entries die with their VO; nothing to reset) |
+| `PendingVariantObjects` (2.2) | static `WeakMap` keyed by each returned `StoredFileView` (the clean-up still owed after the host's commit or rollback) | ✅ | ✅ (entries die with their view, or when they are settled; nothing to reset) |
 | `FileReferenceListener` | texts collected in `onFlush`, emptied in `postFlush` | ✅ | ✅ (emptied per flush; reset only drops a failed flush's leftovers) |
 | `StorageKitRouteLoader` | `loaded` flag (cache warm-up only) | ✅ | ✅ |
 | 2.2: `FileUploader` (generic uploads and variants), `GdImageThumbnailer`, `FileReader` | none (`readonly`); every source handle, bucket response and GD image lives in the call (`finally` closes it) | ✅ | ✅ (`GenericFilesWorkerTest`: 300 rounds, two people, two conversations, a removal half-way, flat memory) |
@@ -75,6 +77,17 @@ un-published context stayed readable for anonymous visitors, and users sharing a
 1.4 the bundle clears them itself at the request boundary (`RequestBoundaryListener`: main `kernel.request`,
 `kernel.terminate`, Messenger `WorkerMessageHandledEvent` and `WorkerMessageFailedEvent`), and `kernel.reset` stays as
 well. Within a boundary, `FileContexts` memoises per viewer object (`WeakMap`), never per identifier.
+
+## Justified findings
+
+Inline `@phpstan-ignore` comments for a rule of `nowo-tech/phpstan-frankenphp` (REQ-CS-006 rule 4). This is the complete
+list, eight comments; `phpstan.neon.dist` ignores nothing.
+
+| Place | Comments | Identifier | Why the rule cannot be met |
+|-------|----------|------------|----------------------------|
+| `src/Download/DeliverableFileData.php`: property `$values`, and `put()` (creates the map, adds an entry) | 3 | `frankenphp.worker.noMutableStaticProperty` | The pre-signed URL and the body source must stay out of `DeliverableFile`, so that no dump of it shows them. They need a table outside the object, and a value object has no service to hold one. The table is a `WeakMap`: an entry ends with its object, so nothing stays for the next request |
+| `src/Upload/PendingVariantObjects.php`: property `$pending`, `put()` (creates the map, adds an entry) and `settle()` (removes an entry) | 4 | `frankenphp.worker.noMutableStaticProperty` | The clean-up owed after the host's commit or rollback holds closures over the bucket connection, which no dump of the returned view may show. The same `WeakMap` pattern: an entry ends with its view, or earlier when it is settled |
+| `tests/Support/Deprecations.php`: `collect()` | 1 | `frankenphp.worker.noSetErrorExceptionHandler` | The helper collects the deprecations a test raises, which needs an error handler. It is restored in a `finally` block. Test only |
 
 ## Usage recommendations in worker mode
 
