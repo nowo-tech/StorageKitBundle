@@ -32,9 +32,9 @@ final class PendingVariantObjects
     public static function put(StoredFileView $view, Closure $commit, Closure $rollback): void
     {
         // @igor-ignore - WeakMap keyed by the per-request view; entries are collected with it.
-        self::$pending ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$pending ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-request view, see the property)
         // @igor-ignore - WeakMap keyed by the per-request view; entries are collected with it.
-        self::$pending[$view] = ['commit' => $commit, 'rollback' => $rollback]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$pending[$view] = ['commit' => $commit, 'rollback' => $rollback]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-request view, see the property)
     }
 
     /**
@@ -49,7 +49,7 @@ final class PendingVariantObjects
             return;
         }
         // @igor-ignore - WeakMap keyed by the per-request view; the entry is settled once.
-        unset(self::$pending[$view]); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        unset(self::$pending[$view]); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-request view, see the property)
         ($entry[$outcome])();
     }
 }

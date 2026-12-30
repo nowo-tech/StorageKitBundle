@@ -31,9 +31,9 @@ final class DeliverableFileData
     public static function put(DeliverableFile $file, ?string $location, ?Closure $body): void
     {
         // @igor-ignore - WeakMap keyed by the per-request VO; entries are collected with it.
-        self::$values ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$values ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-request VO, see the property)
         // @igor-ignore - WeakMap keyed by the per-request VO; entries are collected with it.
-        self::$values[$file] = ['location' => $location, 'body' => $body]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$values[$file] = ['location' => $location, 'body' => $body]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-request VO, see the property)
     }
 
     /**
